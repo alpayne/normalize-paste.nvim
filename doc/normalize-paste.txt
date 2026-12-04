@@ -1,0 +1,47 @@
+*normalize-paste.nvim.txt*  Clean Unicode artifacts from code copied from rendered sources
+
+==============================================================================
+CONTENTS                                              *normalize-paste.nvim*
+
+1. Commands                                      |normalize-paste-commands|
+2. Configuration                           |normalize-paste-configuration|
+
+==============================================================================
+1. Commands                                      *normalize-paste-commands*
+
+:NormalizePaste
+    Normalize Unicode whitespace, quotes and dashes, and then remove known 
+    invisible characters. Accepts a range and defaults to the entire buffer.
+
+:NormalizeWhitespace
+    Replace Unicode space characters with ASCII spaces. Tabs and
+    line endings are not changed.
+
+:NormalizeQuotes
+    Replace smart quotes with ASCII quotes.
+
+:NormalizeDashes
+    Replace Unicode hyphens/dashes/minus sign with ASCII '-'.
+
+:RemoveInvisibleCharacters
+    Remove zero-width and invisible formatting characters.
+
+:CheckPaste
+    Add all remaining non-ASCII characters to the quickfix list. Entries are
+    navigable with :cnext, :cprev, :cfirst, :clast and :copen.
+
+==============================================================================
+2. Configuration                           *normalize-paste-configuration*
+
+Setup is optional. Defaults:
+
+>lua
+    require("normalize-paste").setup({
+      open_quickfix = true,
+    })
+<
+
+open_quickfix
+    When true, :CheckPaste opens the quickfix window when findings exist.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
